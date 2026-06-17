@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tinna Rubber - Gate Entry System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:20px;
+}
+
+/* HEADER */
+header{
+    background:#0b3d91;
+    color:white;
+    padding:25px;
+    border-radius:10px;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+header h1{
+    font-size:38px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* FORM */
+.form-container{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom:30px;
+}
+
+.form-container h2{
+    margin-bottom:20px;
+    color:#0b3d91;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+input, select{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:16px;
+    width:100%;
+}
+
+/* BUTTONS */
+#submitBtn{
+    margin-top:20px;
+    padding:14px 25px;
+    border:none;
+    background:#ff6600;
+    color:white;
+    font-size:18px;
+    border-radius:6px;
+    cursor:pointer;
+    transition: background 0.2s;
+}
+
+#submitBtn:hover{
+    background:#e65c00;
+}
+
+#submitBtn.update-mode {
+    background: #28a745;
+}
+
+#submitBtn.update-mode:hover {
+    background: #218838;
+}
+
+/* TABLE */
+.table-container{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    overflow-x:auto;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.table-container h2{
+    margin-bottom:20px;
+    color:#0b3d91;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#0b3d91;
+    color:white;
+    padding:12px;
+    font-size:16px;
+}
+
+table td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+    vertical-align: middle;
+}
+
+table tr:hover{
+    background:#f1f1f1;
+}
+
+/* COLORS */
+.inward{ color:green; font-weight:bold; }
+.outward{ color:red; font-weight:bold; }
+.courierin{ color:#8e44ad; font-weight:bold; }
+.courierout{ color:#d35400; font-weight:bold; }
+.returnable{ color:blue; font-weight:bold; }
+.nonreturnable{ color:#cc0000; font-weight:bold; }
+.sample{ color:#ff9900; font-weight:bold; }
+.foc{ color:#009688; font-weight:bold; }
+.na{ color:#666; font-weight:bold; }
+
+/* ACTION BUTTONS */
+.edit-btn{
+    background:#007bff;
+    padding:8px 12px;
+    border:none;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    margin-right:5px;
+}
+
+.delete-btn{
+    background:#dc3545;
+    padding:8px 12px;
+    border:none;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.edit-btn:hover{ background:#0056b3; }
+.delete-btn:hover{ background:#b02a37; }
+
+/* IMAGE PREVIEW IN TABLE */
+.bill-img-thumb {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+}
+
+.bill-img-thumb:hover {
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Tinna Rubber And Infrastructure Ltd.</h1>
+    <p>Ganaur Plant - Gate Entry Record System</p>
+</header>
+
+<div class="form-container">
+    <h2 id="formTitle">Add New Entry</h2>
+    <div class="form-grid">
+        <div class="form-group">
+            <input type="text" id="srno" placeholder="SR No">
+        </div>
+
+        <div class="form-group">
+            <select id="type">
+                <option value="Inward">Inward</option>
+                <option value="Outward">Outward</option>
+                <option value="Courier In">Courier In</option>
+                <option value="Courier Out">Courier Out</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <select id="returntype">
+                <option value="Returnable">Returnable</option>
+                <option value="Non Returnable">Non Returnable</option>
+                <option value="Sample">Sample</option>
+                <option value="FOC">FOC</option>
+                <option value="N/A">N/A</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <input type="text" id="invoice" placeholder="Invoice No">
+        </div>
+
+        <div class="form-group">
+            <input type="text" id="party" placeholder="Party Name">
+        </div>
+
+        <div class="form-group">
+            <input type="text" id="material" placeholder="Material Name">
+        </div>
+
+        <div class="form-group">
+            <input type="text" id="vehicle" placeholder="Vehicle No">
+        </div>
+
+        <div class="form-group">
+            <label>Billing Date</label>
+            <input type="date" id="billingdate">
+        </div>
+
+        <div class="form-group">
+            <label>Entry Date</label>
+            <input type="date" id="entrydate">
+        </div>
+
+        <div class="form-group">
+            <label>In Time</label>
+            <input type="time" id="intime">
+        </div>
+
+        <div class="form-group">
+            <label>Out Time</label>
+            <input type="time" id="outtime">
+        </div>
+
+        <div class="form-group">
+            <label>Upload Bill Photo</label>
+            <input type="file" id="billphoto" accept="image/*">
+        </div>
+    </div>
+
+    <input type="hidden" id="editRowIndex" value="">
+
+    <button id="submitBtn" onclick="processRecord()">Save Record</button>
+</div>
+
+<div class="table-container">
+    <h2>Gate Entry Records</h2>
+    <table id="recordTable">
+        <thead>
+            <tr>
+                <th>SR No</th>
+                <th>Entry Type</th>
+                <th>Return Type</th>
+                <th>Invoice No</th>
+                <th>Party Name</th>
+                <th>Material</th>
+                <th>Vehicle No</th>
+                <th>Billing Date</th>
+                <th>Entry Date</th>
+                <th>In Time</th>
+                <th>Out Time</th>
+                <th>Bill Photo</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</div>
+
+<script>
+// Global variable to store temporary base64 image data during edit
+let currentBillImgSrc = "";
+
+function processRecord() {
+    let editIndex = document.getElementById("editRowIndex").value;
+    
+    let srno = document.getElementById("srno").value;
+    let type = document.getElementById("type").value;
+    let returntype = document.getElementById("returntype").value;
+    let invoice = document.getElementById("invoice").value;
+    let party = document.getElementById("party").value;
+    let material = document.getElementById("material").value;
+    let vehicle = document.getElementById("vehicle").value;
+    let billingdate = document.getElementById("billingdate").value;
+    let entrydate = document.getElementById("entrydate").value;
+    let intime = document.getElementById("intime").value;
+    let outtime = document.getElementById("outtime").value;
+    let fileInput = document.getElementById("billphoto");
+
+    // Classes for styling
+    let returnClass = getReturnClass(returntype);
+    let typeClass = getTypeClass(type);
+
+    if (fileInput.files && fileInput.files[0]) {
+        let reader = new FileReader();
+        reader.onload = function (e) {
+            let imgSrc = e.target.result;
+            if (editIndex === "") {
+                createRow(srno, type, typeClass, returntype, returnClass, invoice, party, material, vehicle, billingdate, entrydate, intime, outtime, imgSrc);
+            } else {
+                updateRow(editIndex, srno, type, typeClass, returntype, returnClass, invoice, party, material, vehicle, billingdate, entrydate, intime, outtime, imgSrc);
+            }
+            clearForm();
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+    } else {
+        // If no new photo uploaded, use the existing one (in case of edit) or blank placeholder
+        let imgSrc = currentBillImgSrc || "https://via.placeholder.com/50?text=No+Img";
+        if (editIndex === "") {
+            createRow(srno, type, typeClass, returntype, returnClass, invoice, party, material, vehicle, billingdate, entrydate, intime, outtime, imgSrc);
+        } else {
+            updateRow(editIndex, srno, type, typeClass, returntype, returnClass, invoice, party, material, vehicle, billingdate, entrydate, intime, outtime, imgSrc);
+        }
+        clearForm();
+    }
+}
+
+function createRow(srno, type, typeClass, returntype, returnClass, invoice, party, material, vehicle, billingdate, entrydate, intime, outtime, imgSrc) {
+    let table = document.getElementById("recordTable").getElementsByTagName("tbody")[0];
+    let newRow = table.insertRow();
+    
+    populateRowCells(newRow, srno, type, typeClass, returntype, returnClass, invoice, party, material, vehicle, billingdate, entrydate, intime, outtime, imgSrc);
+}
+
+function updateRow(index, srno, type, typeClass, returntype, returnClass, invoice, party, material, vehicle, billingdate, entrydate, intime, outtime, imgSrc) {
+    let table = document.getElementById("recordTable").getElementsByTagName("tbody")[0];
+    let row = table.rows[index];
+    
+    populateRowCells(row, srno, type, typeClass, returntype, returnClass, invoice, party, material, vehicle, billingdate, entrydate, intime, outtime, imgSrc);
+}
+
+function populateRowCells(row, srno, type, typeClass, returntype, returnClass, invoice, party, material, vehicle, billingdate, entrydate, intime, outtime, imgSrc) {
+    row.innerHTML = `
+        <td>${srno}</td>
+        <td class="${typeClass}">${type}</td>
+        <td class="${returnClass}">${returntype}</td>
+        <td>${invoice}</td>
+        <td>${party}</td>
+        <td>${material}</td>
+        <td>${vehicle}</td>
+        <td>${billingdate}</td>
+        <td>${entrydate}</td>
+        <td>${intime}</td>
+        <td>${outtime}</td>
+        <td>
+            <img src="${imgSrc}" class="bill-img-thumb" onclick="window.open('${imgSrc}', '_blank')" title="Click to view large image">
+        </td>
+        <td>
+            <button class="edit-btn" onclick="editRow(this)">Edit</button>
+            <button class="delete-btn" onclick="deleteRow(this)">Delete</button>
+        </td>
+    `;
+}
+
+function getReturnClass(returntype) {
+    if(returntype === "Returnable") return "returnable";
+    if(returntype === "Non Returnable") return "nonreturnable";
+    if(returntype === "Sample") return "sample";
+    if(returntype === "FOC") return "foc";
+    return "na";
+}
+
+function getTypeClass(type) {
+    if(type === "Inward") return "inward";
+    if(type === "Outward") return "outward";
+    if(type === "Courier In") return "courierin";
+    return "courierout";
+}
+
+/* DELETE FUNCTION */
+function deleteRow(button){
+    if(confirm("Are you sure you want to delete this record?")) {
+        let row = button.parentNode.parentNode;
+        row.remove();
+        clearForm(); // Reset form if edit was in progress
+    }
+}
+
+/* EDIT FUNCTION */
+function editRow(button){
+    let row = button.parentNode.parentNode;
+    let cells = row.getElementsByTagName("td");
+    
+    // Save row index to hidden input
+    document.getElementById("editRowIndex").value = row.rowIndex - 1; // adjustments for head
+
+    // Populate inputs
+    document.getElementById("srno").value = cells[0].innerText;
+    document.getElementById("type").value = cells[1].innerText;
+    document.getElementById("returntype").value = cells[2].innerText;
+    document.getElementById("invoice").value = cells[3].innerText;
+    document.getElementById("party").value = cells[4].innerText;
+    document.getElementById("material").value = cells[5].innerText;
+    document.getElementById("vehicle").value = cells[6].innerText;
+    document.getElementById("billingdate").value = cells[7].innerText;
+    document.getElementById("entrydate").value = cells[8].innerText;
+    document.getElementById("intime").value = cells[9].innerText;
+    document.getElementById("outtime").value = cells[10].innerText;
+    
+    // Get existing image source
+    let imgElement = cells[11].getElementsByTagName("img")[0];
+    currentBillImgSrc = imgElement ? imgElement.src : "";
+
+    // Change Form Header and Button State
+    document.getElementById("formTitle").innerText = "Update Entry - SR No: " + cells[0].innerText;
+    let btn = document.getElementById("submitBtn");
+    btn.innerText = "Update Record";
+    btn.classList.add("update-mode");
+    
+    // Scroll to top form smoothly
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* CLEAR FORM */
+function clearForm(){
+    document.getElementById("srno").value = "";
+    document.getElementById("invoice").value = "";
+    document.getElementById("party").value = "";
+    document.getElementById("material").value = "";
+    document.getElementById("vehicle").value = "";
+    document.getElementById("billingdate").value = "";
+    document.getElementById("entrydate").value = "";
+    document.getElementById("intime").value = "";
+    document.getElementById("outtime").value = "";
+    document.getElementById("billphoto").value = "";
+    
+    // Reset edit states
+    document.getElementById("editRowIndex").value = "";
+    currentBillImgSrc = "";
+    
+    document.getElementById("formTitle").innerText = "Add New Entry";
+    let btn = document.getElementById("submitBtn");
+    btn.innerText = "Save Record";
+    btn.classList.remove("update-mode");
+}
+</script>
+
+</body>
+</html>
